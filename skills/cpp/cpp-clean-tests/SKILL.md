@@ -1,8 +1,7 @@
 ---
 name: cpp-clean-tests
-description: Use when writing, fixing, editing, or refactoring C++ tests (Catch2, GoogleTest, or a hand-rolled harness). Enforces Clean Code principles—fast tests, boundary coverage, one concept per test, repeatable random seeds. C++ only—do not use for Python or TypeScript code.
-when_to_use: |
-  Also trigger on: slow or flaky tests, hidden/skipped tests (`[.]`, `[!mayfail]`, `DISABLED_`, `GTEST_SKIP`) without a clear reason, tests that only cover the happy path, tests with multiple assertions about different concepts, unseeded random number generators in tests, exact `==` comparisons of floating-point results, missing boundary cases (empty input, off-by-one, zero rate), or asks about "coverage gap", "edge case", "did we test".
+description: >-
+  Use when writing, fixing, editing, or refactoring C++ tests (Catch2, GoogleTest, or a hand-rolled harness). Enforces Clean Code principles—fast tests, boundary coverage, one concept per test, repeatable random seeds. C++ only—do not use for Python or TypeScript code. Also trigger on: slow or flaky tests, hidden/skipped tests (`[.]`, `[!mayfail]`, `DISABLED_`, `GTEST_SKIP`) without a clear reason, tests that only cover the happy path, tests with multiple assertions about different concepts, unseeded random number generators in tests, exact `==` comparisons of floating-point results, missing boundary cases (empty input, off-by-one, zero rate), or asks about "coverage gap", "edge case", "did we test".
 ---
 
 # Clean Tests

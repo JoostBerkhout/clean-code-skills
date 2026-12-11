@@ -1,8 +1,7 @@
 ---
 name: cpp-clean-names
-description: Use when naming, renaming, or fixing names of variables, functions, classes, namespaces, or files in C++. Enforces Clean Code principles—descriptive names, appropriate length, no encodings, consistent with the project's naming convention. C++ only—do not use for Python or TypeScript code.
-when_to_use: |
-  Also trigger on: single-letter or cryptic identifiers (`d`, `x`, `proc`), Hungarian notation (`strName`, `pCustomer`, `iCount`, `m_dRate`), `I`-prefixed or `C`-prefixed classes (`IRepository`, `CServer`), function names that hide side effects (e.g. `GetConfig` that also writes a file), names that break the project's casing convention, or asks like "rename this", "what does this variable mean", "clearer name".
+description: >-
+  Use when naming, renaming, or fixing names of variables, functions, classes, namespaces, or files in C++. Enforces Clean Code principles—descriptive names, appropriate length, no encodings, consistent with the project's naming convention. C++ only—do not use for Python or TypeScript code. Also trigger on: single-letter or cryptic identifiers (`d`, `x`, `proc`), Hungarian notation (`strName`, `pCustomer`, `iCount`, `m_dRate`), `I`-prefixed or `C`-prefixed classes (`IRepository`, `CServer`), function names that hide side effects (e.g. `GetConfig` that also writes a file), names that break the project's casing convention, or asks like "rename this", "what does this variable mean", "clearer name".
 ---
 
 # Clean Names

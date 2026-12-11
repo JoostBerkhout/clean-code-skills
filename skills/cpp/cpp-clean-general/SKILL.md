@@ -1,8 +1,7 @@
 ---
 name: cpp-clean-general
-description: Use when writing, fixing, editing, or reviewing C++ code quality. Enforces Clean Code's core principles—DRY, single responsibility, clear intent, no magic numbers, proper abstractions. C++ only—do not use for Python or TypeScript code.
-when_to_use: |
-  Also trigger on: duplicated logic across files or branches (G5), magic numbers or `#define` constants (G25), long if/else or switch chains on a type tag that should be polymorphism (G23), chained calls like `a.GetB().GetC().Value()` (G36), functions juggling multiple responsibilities (G30), clever bit tricks or one-liners whose intent is not obvious (G16).
+description: >-
+  Use when writing, fixing, editing, or reviewing C++ code quality. Enforces Clean Code's core principles—DRY, single responsibility, clear intent, no magic numbers, proper abstractions. C++ only—do not use for Python or TypeScript code. Also trigger on: duplicated logic across files or branches (G5), magic numbers or `#define` constants (G25), long if/else or switch chains on a type tag that should be polymorphism (G23), chained calls like `a.GetB().GetC().Value()` (G36), functions juggling multiple responsibilities (G30), clever bit tricks or one-liners whose intent is not obvious (G16).
 ---
 
 # General Clean Code Principles

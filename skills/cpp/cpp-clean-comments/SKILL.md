@@ -1,8 +1,7 @@
 ---
 name: cpp-clean-comments
-description: Use when writing, fixing, editing, or reviewing C++ comments and Doxygen documentation. Enforces Clean Code principles—no metadata, no redundancy, no commented-out code. C++ only—do not use for Python or TypeScript code.
-when_to_use: |
-  Also trigger on: commented-out code blocks or `#if 0` regions, TODO/FIXME banners, author/ticket/date metadata in comments or `@author`/`@date` tags, Doxygen that no longer matches the signature, `@brief` lines that restate the function name, redundant comments that restate the code (e.g. `++i;  // increment i`), or asks like "is this comment useful", "why is this block commented".
+description: >-
+  Use when writing, fixing, editing, or reviewing C++ comments and Doxygen documentation. Enforces Clean Code principles—no metadata, no redundancy, no commented-out code. C++ only—do not use for Python or TypeScript code. Also trigger on: commented-out code blocks or `#if 0` regions, TODO/FIXME banners, author/ticket/date metadata in comments or `@author`/`@date` tags, Doxygen that no longer matches the signature, `@brief` lines that restate the function name, redundant comments that restate the code (e.g. `++i;  // increment i`), or asks like "is this comment useful", "why is this block commented".
 ---
 
 # Clean Comments

@@ -1,8 +1,7 @@
 ---
 name: cpp-clean-functions
-description: Use when writing, fixing, editing, or refactoring C++ functions and member functions. Enforces Clean Code principles—maximum 3 arguments, single responsibility, no flag parameters, shallow nesting. C++ only—do not use for Python or TypeScript code.
-when_to_use: |
-  Also trigger on: functions or constructors with 4+ parameters, boolean flag parameters like `bool verbose`, non-const reference parameters used to return results (`bool Parse(..., int& out)`), pointer-plus-length parameter pairs, nesting deeper than two levels, unused functions or `static` helpers, or asks like "too many arguments", "split this function", "is this still used".
+description: >-
+  Use when writing, fixing, editing, or refactoring C++ functions and member functions. Enforces Clean Code principles—maximum 3 arguments, single responsibility, no flag parameters, shallow nesting. C++ only—do not use for Python or TypeScript code. Also trigger on: functions or constructors with 4+ parameters, boolean flag parameters like `bool verbose`, non-const reference parameters used to return results (`bool Parse(..., int& out)`), pointer-plus-length parameter pairs, nesting deeper than two levels, unused functions or `static` helpers, or asks like "too many arguments", "split this function", "is this still used".
 ---
 
 # Clean Functions

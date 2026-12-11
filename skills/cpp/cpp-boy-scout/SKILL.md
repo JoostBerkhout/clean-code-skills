@@ -1,8 +1,7 @@
 ---
 name: cpp-boy-scout
-description: Use when fixing, editing, changing, debugging, or working with any C++ code. Applies the Boy Scout Rule—always leave code cleaner than you found it. Orchestrates other clean code skills as needed. C++ only—do not use for Python or TypeScript code.
-when_to_use: |
-  Also trigger on: "while you're at it", "any quick wins", "improve this a bit", "anything else obviously wrong", or when editing existing C++ and an adjacent small cleanup is possible alongside the asked-for change.
+description: >-
+  Use when fixing, editing, changing, debugging, or working with any C++ code. Applies the Boy Scout Rule—always leave code cleaner than you found it. Orchestrates other clean code skills as needed. C++ only—do not use for Python or TypeScript code. Also trigger on: "while you're at it", "any quick wins", "improve this a bit", "anything else obviously wrong", or when editing existing C++ and an adjacent small cleanup is possible alongside the asked-for change.
 ---
 
 # The Boy Scout Rule
