@@ -35,6 +35,13 @@ These skills encode battle-tested solutions to exactly these problems—directly
 | TypeScript | `clean-general` | Core principles (DRY, single responsibility) | G5, G16, G23, G25, G30, G36 |
 | TypeScript | `clean-names` | Descriptive, unambiguous naming | N1-N7 |
 | TypeScript | `clean-tests` | Fast, thorough, boundary-aware tests | T1-T9 |
+| C++ | `boy-scout` | **Orchestrator**—always leave code cleaner than you found it | Coordinates all skills |
+| C++ | `cpp-clean-code` | **Master skill** with all 71 rules + C++ reference guides | C1-C5, E1-E2, F1-F4, G1-G36, N1-N7, CPP1-CPP8, T1-T9 |
+| C++ | `clean-comments` | Minimal, accurate commenting (incl. Doxygen) | C1-C5 |
+| C++ | `clean-functions` | Small, focused, obvious functions; shallow nesting | F1-F4 |
+| C++ | `clean-general` | Core principles (DRY, single responsibility) | G5, G16, G23, G25, G30, G36 |
+| C++ | `clean-names` | Descriptive, unambiguous naming | N1-N7 |
+| C++ | `clean-tests` | Fast, thorough, boundary-aware, repeatable tests | T1-T9 |
 
 Use the master skill for comprehensive coverage, or individual skills for targeted enforcement.
 
@@ -43,7 +50,7 @@ Use the master skill for comprehensive coverage, or individual skills for target
 Pick one track and copy only that track's skills:
 
 > [!WARNING]
-> Install only one language track per skills directory. Python and TypeScript tracks reuse the same skill names (`boy-scout`, `clean-functions`, etc.). Installing both together can make the agent load conflicting instructions and behave inconsistently.
+> Install only one language track per skills directory. The Python, TypeScript, and C++ tracks reuse the same skill names (`boy-scout`, `clean-functions`, etc.). Installing both together can make the agent load conflicting instructions and behave inconsistently.
 
 ```bash
 # Python track
@@ -51,6 +58,9 @@ cp -r skills/python/* <YOUR_SKILLS_DIR>/
 
 # TypeScript track
 cp -r skills/typescript/* <YOUR_SKILLS_DIR>/
+
+# C++ track
+cp -r skills/cpp/* <YOUR_SKILLS_DIR>/
 ```
 
 ### The Boy Scout Rule
@@ -79,6 +89,9 @@ cp -r skills/python/* .agent/skills/
 
 # TypeScript track
 cp -r skills/typescript/* .agent/skills/
+
+# C++ track
+cp -r skills/cpp/* .agent/skills/
 ```
 
 **Global** (applies to all projects):
@@ -90,6 +103,9 @@ cp -r skills/python/* ~/.gemini/antigravity/skills/
 
 # TypeScript track
 cp -r skills/typescript/* ~/.gemini/antigravity/skills/
+
+# C++ track
+cp -r skills/cpp/* ~/.gemini/antigravity/skills/
 ```
 
 **Quick install** (global, one command) — pick one track:
@@ -110,6 +126,14 @@ cp -r /tmp/clean-code-skills/skills/typescript/* ~/.gemini/antigravity/skills/ &
 rm -rf /tmp/clean-code-skills
 ```
 
+```bash
+# C++ track
+git clone https://github.com/ertugrul-dmr/clean-code-skills.git /tmp/clean-code-skills && \
+mkdir -p ~/.gemini/antigravity/skills && \
+cp -r /tmp/clean-code-skills/skills/cpp/* ~/.gemini/antigravity/skills/ && \
+rm -rf /tmp/clean-code-skills
+```
+
 ### Anthropic Claude Code
 
 **Project-specific**:
@@ -122,6 +146,9 @@ cp -r skills/python/* .claude/skills/
 
 # TypeScript track
 cp -r skills/typescript/* .claude/skills/
+
+# C++ track
+cp -r skills/cpp/* .claude/skills/
 ```
 
 **Global**:
@@ -133,6 +160,9 @@ cp -r skills/python/* ~/.claude/skills/
 
 # TypeScript track
 cp -r skills/typescript/* ~/.claude/skills/
+
+# C++ track
+cp -r skills/cpp/* ~/.claude/skills/
 ```
 
 **Quick install** (global, one command) — pick one track:
@@ -153,11 +183,19 @@ cp -r /tmp/clean-code-skills/skills/typescript/* ~/.claude/skills/ && \
 rm -rf /tmp/clean-code-skills
 ```
 
+```bash
+# C++ track
+git clone https://github.com/ertugrul-dmr/clean-code-skills.git /tmp/clean-code-skills && \
+mkdir -p ~/.claude/skills && \
+cp -r /tmp/clean-code-skills/skills/cpp/* ~/.claude/skills/ && \
+rm -rf /tmp/clean-code-skills
+```
+
 **Verify**
 
 In a running Claude Code session, confirm the skills loaded:
 
-- Ask `What skills are available?` — you should see `boy-scout`, `clean-comments`, `clean-functions`, `clean-general`, `clean-names`, `clean-tests`, and `python-clean-code` in the list.
+- Ask `What skills are available?` — you should see `boy-scout`, `clean-comments`, `clean-functions`, `clean-general`, `clean-names`, `clean-tests`, and the track's master skill (`python-clean-code`, `typescript-clean-code`, or `cpp-clean-code`) in the list.
 - Or direct-invoke one: `/boy-scout` should load the Boy Scout skill explicitly.
 
 Skills hot-reload inside an existing `~/.claude/skills/` directory — no restart needed. If you created the directory for the first time during this session, restart Claude Code once so it starts watching it.
@@ -170,7 +208,7 @@ If you expect to update often, symlink instead of copy:
 
 ```bash
 git clone https://github.com/ertugrul-dmr/clean-code-skills.git ~/src/clean-code-skills
-# Pick one track — swap `python` for `typescript` to use the TS track.
+# Pick one track — swap `python` for `typescript` or `cpp` to use another track.
 cd ~/src/clean-code-skills/skills/python
 for d in */; do ln -sfn "$PWD/${d%/}" "$HOME/.claude/skills/${d%/}"; done
 ```
@@ -180,7 +218,7 @@ Then `git pull` in `~/src/clean-code-skills` refreshes every skill.
 **Uninstall**
 
 ```bash
-rm -rf ~/.claude/skills/{boy-scout,clean-comments,clean-functions,clean-general,clean-names,clean-tests,python-clean-code}
+rm -rf ~/.claude/skills/{boy-scout,clean-comments,clean-functions,clean-general,clean-names,clean-tests,python-clean-code,typescript-clean-code,cpp-clean-code}
 ```
 
 ### Other Agent Skills-Compatible Tools
@@ -279,6 +317,42 @@ function processTransactionsWithoutTax(transactions: Transaction[]): number[] {
 }
 ```
 
+**After (C++ track)**:
+
+```cpp
+enum class TransactionType { kCalifornia, kNewYork };
+
+constexpr double kTaxRateCalifornia = 0.0825;
+constexpr double kTaxRateNewYork = 0.05;
+
+struct Transaction {
+  double value;
+  TransactionType type;
+};
+
+double TaxRate(TransactionType type) {
+  switch (type) {
+    case TransactionType::kCalifornia: return kTaxRateCalifornia;
+    case TransactionType::kNewYork: return kTaxRateNewYork;
+  }
+  std::unreachable();
+}
+
+double ApplyTax(const Transaction& transaction) {
+  return transaction.value * (1.0 + TaxRate(transaction.type));
+}
+
+std::vector<double> ProcessTransactionsWithTax(
+    std::span<const Transaction> transactions) {
+  std::vector<double> taxed;
+  taxed.reserve(transactions.size());
+  for (const Transaction& transaction : transactions) {
+    taxed.push_back(ApplyTax(transaction));
+  }
+  return taxed;
+}
+```
+
 ---
 
 ## Rule Reference
@@ -365,6 +439,18 @@ function processTransactionsWithoutTax(transactions: Transaction[]): number[] {
 | TS2 | Use enums or literal unions, not magic constants |
 | TS3 | Type public interfaces and avoid `any` at boundaries |
 
+### C++-Specific (CPP1-CPP8)
+| Rule | Principle |
+|------|-----------|
+| CPP1 | Header hygiene: `#pragma once`, include what you use, no `using namespace` in headers |
+| CPP2 | `enum class` and `constexpr`, not macros or magic constants; `nullptr` |
+| CPP3 | Typed, `const`-correct interfaces (`const T&`, `string_view`, `span`, `explicit`) |
+| CPP4 | RAII ownership: no owning raw pointers; `unique_ptr` by default |
+| CPP5 | Rule of Zero (Rule of Five only for raw-resource wrappers) |
+| CPP6 | Recoverable errors (exceptions/`optional`/`expected`) ≠ logic bugs (`assert`) |
+| CPP7 | Compile-time polymorphism for closed sets; shallow virtual interfaces for open sets |
+| CPP8 | Warning-clean (`-Wall -Wextra -Wpedantic`) and sanitizer-clean |
+
 ### Tests (T1-T9)
 | Rule | Principle |
 |------|-----------|
@@ -384,7 +470,7 @@ function processTransactionsWithoutTax(transactions: Transaction[]): number[] {
 
 ### Using Individual Skills
 
-Don't need all 66 rules? Copy only the skills you want:
+Don't need all the rules? Copy only the skills you want:
 
 ```bash
 # Just function rules
@@ -444,7 +530,7 @@ This keeps the agent fast—it's not thinking about database migrations when you
 
 PRs welcome! Some ideas:
 
-- [ ] Keep Python/TypeScript parity as rules evolve
+- [ ] Keep Python/TypeScript/C++ parity as rules evolve
 - [ ] Additional language support (Go, Rust)
 - [ ] Integration tests
 - [ ] Pre-commit hooks
