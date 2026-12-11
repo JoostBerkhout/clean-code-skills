@@ -9,10 +9,23 @@ Enforces all Clean Code principles from Robert C. Martin's Chapter 17, adapted f
 
 ## Before You Write Code
 
-Match the project, not your habits (G11, G24):
-- **Standard**: read `CMAKE_CXX_STANDARD` / `target_compile_features`. Default to C++20 if unspecified. Never use a feature newer than the project's standard (`std::string_view` needs C++17, `std::span` and concepts need C++20, `std::expected` needs C++23)—propose a standard bump separately instead.
-- **Style**: follow `.clang-format` (e.g. `BasedOnStyle: Google`) and the naming already in the code. The examples in these skills use Google style: `PascalCase` types and functions, `snake_case` variables, `trailing_underscore_` private members, `kConstant` constants, `snake_case.h`/`.cpp` files.
+Match the project, not your habits (G11, G24). An existing project's choices always win:
+- **Standard**: read `CMAKE_CXX_STANDARD` / `target_compile_features`. Never use a feature newer than the project's standard (`std::string_view` needs C++17, `std::span` and concepts need C++20, `std::expected` needs C++23). Propose a standard bump separately instead.
+- **Style**: follow `.clang-format` and the naming already in the code.
 - **Test framework**: use what the repo already uses (Catch2, GoogleTest, a hand-rolled harness). Don't introduce a second one.
+
+### Default Setup (only when the project has not chosen)
+
+| Concern | Default |
+|---------|---------|
+| Standard | C++20 |
+| Style | Google C++ Style via `.clang-format` (`BasedOnStyle: Google`): `PascalCase` types and functions, `snake_case` variables, `trailing_underscore_` private members, `kConstant` constants, `snake_case.h`/`.cpp` files, `#pragma once` |
+| Documentation | Doxygen comments (`@brief`, `@param`, `@return`) on public interfaces |
+| Build | CMake, with a separate test executable per component |
+| Tests | Catch2 v3 (`TEST_CASE` / `SECTION` / `REQUIRE`), registered with ctest |
+| Checks | `-Wall -Wextra -Wpedantic`, AddressSanitizer + UndefinedBehaviorSanitizer in debug and test builds |
+
+The examples in these skills follow this setup.
 
 ## Comments (C1-C5)
 - C1: No metadata in comments (use Git)

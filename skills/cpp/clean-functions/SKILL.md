@@ -88,27 +88,27 @@ straight down (see G28, G29, G34).
 
 ```cpp
 // Bad - arrow code
-void ControlRoom::HandleEmergency(const Emergency& emergency) {
-  if (emergency.IsValid()) {
-    if (auto ambulance = FindIdleAmbulance()) {
-      if (ambulance->CanReach(emergency.location)) {
-        ambulance->Dispatch(emergency);
+void Dispatcher::HandleRequest(const Request& request) {
+  if (request.IsValid()) {
+    if (auto vehicle = FindIdleVehicle()) {
+      if (vehicle->CanReach(request.location)) {
+        vehicle->Dispatch(request);
       }
     } else {
-      waiting_.push(emergency);
+      waiting_.push(request);
     }
   }
 }
 
 // Good - guard clauses
-void ControlRoom::HandleEmergency(const Emergency& emergency) {
-  if (!emergency.IsValid()) return;
+void Dispatcher::HandleRequest(const Request& request) {
+  if (!request.IsValid()) return;
 
-  Ambulance* ambulance = FindIdleAmbulance();
-  if (ambulance == nullptr) {
-    waiting_.push(emergency);
+  Vehicle* vehicle = FindIdleVehicle();
+  if (vehicle == nullptr) {
+    waiting_.push(request);
     return;
   }
-  if (ambulance->CanReach(emergency.location)) ambulance->Dispatch(emergency);
+  if (vehicle->CanReach(request.location)) vehicle->Dispatch(request);
 }
 ```

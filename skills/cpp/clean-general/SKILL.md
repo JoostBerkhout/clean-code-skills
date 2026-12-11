@@ -46,7 +46,7 @@ Don't be clever. Be clear.
 return (x & 0x0F) << 4 | (y & 0x0F);
 
 // Good - obvious intent
-return PackGridCell(x, y);
+return PackCoordinates(x, y);
 ```
 
 **G23: Prefer Polymorphism to If/Else**

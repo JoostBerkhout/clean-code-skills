@@ -21,8 +21,8 @@ std::queue<Customer> queue_;
 queue_.push(Customer{sim.Now()});
 
 // Good - polymorphic objects owned by a container
-std::vector<std::unique_ptr<Machine>> machines_;
-machines_.push_back(std::make_unique<Lathe>(config));
+std::vector<std::unique_ptr<Event>> events_;
+events_.push_back(std::make_unique<ArrivalEvent>(server));
 ```
 
 - Create smart pointers with `std::make_unique` / `std::make_shared`, never `std::unique_ptr<T>(new T)`.
@@ -40,10 +40,10 @@ Raw pointers and references are fine as observers, never as owners:
 | Contiguous elements | `std::span<T>` / `std::span<const T>` |
 
 ```cpp
-// Good - Ambulance observes a hospital it does not own
-class Ambulance {
+// Good - Vehicle observes a depot it does not own
+class Vehicle {
  private:
-  const Hospital* destination_ = nullptr;  ///< Not owned; null while idle
+  const Depot* destination_ = nullptr;  ///< Not owned; null while idle
 };
 ```
 
@@ -66,7 +66,7 @@ const std::string name = customer.Name() + " (VIP)";
 ```
 
 - Never store a `std::string_view`/`std::span` member unless the class documents who keeps the data alive.
-- Reference members (`desvu::Simulator& sim_;`) are acceptable for long-lived collaborators that outlive the object. They make the class non-assignable, and that's often what you want.
+- Reference members (`Simulator& simulator_;`) are acceptable for long-lived collaborators that outlive the object. They make the class non-assignable, and that's often what you want.
 
 ## Rule of Zero (default)
 
@@ -74,10 +74,10 @@ If every member manages itself (values, containers, smart pointers), declare **n
 
 ```cpp
 // Good - Rule of Zero: nothing to write
-class SolutionStorage {
+class ResultStore {
  private:
-  std::vector<Solution> solutions_;
-  std::unordered_map<int, double> mean_profit_by_order_size_;
+  std::vector<RunResult> results_;
+  std::unordered_map<int, double> mean_wait_by_num_servers_;
 };
 ```
 

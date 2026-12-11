@@ -55,17 +55,17 @@ Add `-isystem <dir>` for third-party headers (e.g. a vendored `catch.hpp`) so th
 ctest --test-dir build --output-on-failure
 ```
 
-If ctest says `No tests were found!!!`, the project builds test executables without registering them (no `enable_testing()`/`add_test`). Find the test targets and run each one:
+If ctest says `No tests were found!!!`, the project builds test executables without registering them (no `enable_testing()`/`add_test`). List the targets, then build and run the test executables:
 
 ```bash
-cmake --build build --target help | grep -E -- '-test:'
-find build -type f -executable -name '*-test' -exec {} \;
+cmake --build build --target help | grep -iE 'tests?:'
+cmake --build build --target <test-target> && ./build/<path>/<test-target>
 ```
 
 **Without CMake:** link the sources (minus the file containing `main`) with the test file, sanitizers on:
 
 ```bash
-g++ -std=c++20 -g -fsanitize=address,undefined -Isrc -isystem test-framework \
+g++ -std=c++20 -g -fsanitize=address,undefined -Isrc -isystem third_party \
     $(ls src/*.cpp | grep -v '/main.cpp$') test/test.cpp -o /tmp/unit-tests && /tmp/unit-tests
 ```
 
@@ -77,7 +77,7 @@ AddressSanitizer and UndefinedBehaviorSanitizer reports are failures, even when 
 
 ```bash
 clang-tidy -p build path/to/changed.cpp \
-  --header-filter="^$PWD/" --exclude-header-filter='/(_deps|third_party|test-framework)/' \
+  --header-filter="^$PWD/" --exclude-header-filter='/(_deps|third_party|vendor)/' \
   --checks='-*,bugprone-*,cppcoreguidelines-*,modernize-*,performance-*,readability-*,-modernize-use-trailing-return-type,-modernize-use-nodiscard,-cppcoreguidelines-avoid-const-or-ref-data-members,-readability-braces-around-statements,-performance-enum-size'
 ```
 

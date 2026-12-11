@@ -6,7 +6,7 @@ First decide **whose fault** a failure is. That choice picks the mechanism.
 |-----------|---------|-----------|
 | Bug in *our* code: an invariant is broken | queue non-empty while server idle | `assert(...)` (debug builds) |
 | Caller broke a documented precondition at a public boundary | negative arrival rate | throw `std::invalid_argument` / `std::out_of_range` |
-| Absence is a normal outcome | no free ambulance right now | return `std::optional<T>` |
+| Absence is a normal outcome | no idle server right now | return `std::optional<T>` |
 | Expected failure the caller must handle and needs a reason for | malformed CSV line | `std::expected<T, Error>` (C++23) or a domain exception |
 | Environment failed | file missing, out of memory | throw (`std::runtime_error` or a domain type) |
 
@@ -45,13 +45,13 @@ explicit ExponentialArrivals(double rate) : distribution_(rate) {
 
 ```cpp
 // Bad - sentinel value and output argument
-bool FindIdleAmbulance(Ambulance*& result);   // or: returns -1 when none
+bool FindIdleServer(Server*& result);   // or: returns -1 when none
 
 // Good
-[[nodiscard]] std::optional<std::size_t> FindIdleAmbulanceIndex() const;
+[[nodiscard]] std::optional<std::size_t> FindIdleServerIndex() const;
 
-if (const auto index = FindIdleAmbulanceIndex()) {
-  Dispatch(ambulances_[*index], emergency);
+if (const auto index = FindIdleServerIndex()) {
+  servers_[*index].StartService(customer);
 }
 ```
 
@@ -60,15 +60,15 @@ if (const auto index = FindIdleAmbulanceIndex()) {
 ```cpp
 enum class ParseError { kMissingField, kNotANumber };
 
-[[nodiscard]] std::expected<Emergency, ParseError> ParseEmergency(
+[[nodiscard]] std::expected<Order, ParseError> ParseOrder(
     std::string_view csv_line);
 
-const auto emergency = ParseEmergency(line);
-if (!emergency) {
-  ReportSkippedLine(line, emergency.error());
+const auto order = ParseOrder(line);
+if (!order) {
+  ReportSkippedLine(line, order.error());
   return;
 }
-Schedule(*emergency);
+Schedule(*order);
 ```
 
 Before C++23, use an exception or a small result struct. Never use `bool` + output parameter (F2).

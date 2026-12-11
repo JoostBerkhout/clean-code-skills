@@ -5,26 +5,24 @@
 A header is a public interface. Every line in it costs compile time for every includer and couples them to your choices.
 
 ```cpp
-// ambulance.h
+// vehicle.h
 #pragma once
-
-#include <vector>
 
 #include "location.h"   // needed: Location is stored by value
 
 // Forward declarations: only referenced by pointer/reference here
-class ControlRoom;
-class Hospital;
+class Depot;
+class Dispatcher;
 
-class Ambulance {
+class Vehicle {
  private:
   Location position_;
-  ControlRoom& control_room_;
-  const Hospital* destination_ = nullptr;
+  Dispatcher& dispatcher_;
+  const Depot* destination_ = nullptr;
 
  public:
-  Ambulance(Location base, ControlRoom& control_room);
-  void DriveTo(const Hospital& hospital);
+  Vehicle(Location start, Dispatcher& dispatcher);
+  void DriveTo(const Depot& depot);
 };
 ```
 

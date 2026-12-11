@@ -18,7 +18,7 @@ use the Google C++ Style Guide:
 | Private data members | `snake_case_` | `queue_`, `is_busy_` |
 | Public struct fields | `snake_case` | `config.arrival_rate` |
 | Constants, enumerators | `kPascalCase` | `kSecondsPerDay`, `Priority::kHigh` |
-| Namespaces | `lower_case` | `desvu`, `desvu::detail` |
+| Namespaces | `lower_case` | `queueing`, `queueing::detail` |
 | Files | `snake_case.h` / `.cpp` | `run_simulation.h` |
 
 If the project uses a different convention consistently, follow that one instead.

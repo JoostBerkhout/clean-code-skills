@@ -50,7 +50,7 @@ Trivial tests document behavior and catch regressions. They're worth more than t
 ```cpp
 // Worth having - documents expected behavior
 TEST_CASE("New server is idle", "[Server]") {
-  desvu::Simulator sim;
+  Simulator sim;
   SimulationConfig config;
   const Server server(sim, config);
   REQUIRE_FALSE(server.IsBusy());
@@ -153,7 +153,7 @@ TEST_CASE("Server becomes busy on arrival", "[Server]") {
 
 // Good - exercise the unit directly
 TEST_CASE("Server becomes busy on arrival", "[Server]") {
-  desvu::Simulator sim;
+  Simulator sim;
   SimulationConfig config;
   Server server(sim, config);
   server.HandleArrival(Customer{0.0});
@@ -176,7 +176,7 @@ TEST_CASE("Server becomes busy on arrival", "[Server]") {
 ```cpp
 // Bad - testing multiple things
 TEST_CASE("Server", "[Server]") {
-  desvu::Simulator sim;
+  Simulator sim;
   SimulationConfig config;
   Server server(sim, config);
   REQUIRE_FALSE(server.IsBusy());
@@ -188,7 +188,7 @@ TEST_CASE("Server", "[Server]") {
 
 // Good - one concept per SECTION (Catch2 reruns the setup for each)
 TEST_CASE("Server handles arrivals", "[Server]") {
-  desvu::Simulator sim;
+  Simulator sim;
   SimulationConfig config;
   Server server(sim, config);
 

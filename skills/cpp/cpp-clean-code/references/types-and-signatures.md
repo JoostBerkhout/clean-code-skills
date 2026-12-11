@@ -90,7 +90,7 @@ Customer* next = nullptr;
 Use it on functions whose only purpose is their result, especially when ignoring it is a silent bug:
 
 ```cpp
-[[nodiscard]] std::optional<Hospital> FindNearestHospital(
+[[nodiscard]] std::optional<Depot> FindNearestDepot(
     const Location& location) const;
 ```
 
