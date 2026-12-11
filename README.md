@@ -74,6 +74,48 @@ You don't have to make code perfect—just **a little bit better** with every to
 
 Skill names are unique across tracks, so you can install one, two, or all three tracks into the same destination directory (`.agent/skills`, `.claude/skills`, `~/.claude/skills`, etc.).
 
+### Docker Sandboxes (`sbx`)
+
+[Docker Sandboxes](https://docs.docker.com/ai/sandboxes/workflows/agent-skills/) keep a shared skill store that is mounted into every new sandbox running a supported agent (Claude Code, Codex, Copilot, Cursor, OpenCode, …). Install straight from GitHub with `sbx skills add`.
+
+**All three tracks** (21 skills — names are unique, so they coexist):
+
+```bash
+sbx skills add JoostBerkhout/clean-code-skills
+```
+
+**Selected tracks only** — pass each skill name to `--skill` (repeatable or comma-separated). For example, Python and C++ only:
+
+```bash
+sbx skills add JoostBerkhout/clean-code-skills --skill python-clean-code,python-boy-scout,python-clean-comments,python-clean-functions,python-clean-general,python-clean-names,python-clean-tests,cpp-clean-code,cpp-boy-scout,cpp-clean-comments,cpp-clean-functions,cpp-clean-general,cpp-clean-names,cpp-clean-tests
+```
+
+(One line, so it works in bash, zsh, and PowerShell alike.)
+
+Skill names per track:
+
+| Track | Master skill | Sub-skills |
+|-------|--------------|------------|
+| Python | `python-clean-code` | `python-boy-scout`, `python-clean-comments`, `python-clean-functions`, `python-clean-general`, `python-clean-names`, `python-clean-tests` |
+| TypeScript | `typescript-clean-code` | `ts-boy-scout`, `ts-clean-comments`, `ts-clean-functions`, `ts-clean-general`, `ts-clean-names`, `ts-clean-tests` |
+| C++ | `cpp-clean-code` | `cpp-boy-scout`, `cpp-clean-comments`, `cpp-clean-functions`, `cpp-clean-general`, `cpp-clean-names`, `cpp-clean-tests` |
+
+To add a track later, run `sbx skills add` again with that track's names.
+
+**Verify, update, remove**
+
+```bash
+sbx skills ls                       # list installed skills
+sbx skills update                   # pull the latest version of every repo-added skill
+sbx skills rm cpp-clean-tests       # remove a skill (add --force to skip the prompt)
+```
+
+New skills reach a running sandbox on its next start; start a new agent session if they don't show up. Sandboxes mount the store read-only by default (`--skills=readonly|readwrite|off` on `sbx run` / `sbx create`).
+
+> [!NOTE]
+> Upgrading from a version with unprefixed names (`boy-scout`, `clean-functions`, …)? Remove the old entries first so they don't shadow the new ones:
+> `sbx skills rm boy-scout clean-comments clean-functions clean-general clean-names clean-tests`
+
 ### Google Antigravity
 
 **Project-specific** (applies to one project):
