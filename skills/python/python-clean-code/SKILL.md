@@ -1,6 +1,6 @@
 ---
 name: python-clean-code
-description: Use when writing, fixing, editing, reviewing, or refactoring any Python code. Enforces Robert Martin's complete Clean Code catalog—naming, functions, comments, DRY, and boundary conditions.
+description: Use when writing, fixing, editing, reviewing, or refactoring any Python code. Enforces Robert Martin's complete Clean Code catalog—naming, functions, comments, DRY, and boundary conditions. Python only—do not use for C++ or TypeScript code.
 ---
 
 # Clean Python: Complete Reference

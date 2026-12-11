@@ -1,6 +1,6 @@
 ---
 name: cpp-clean-code
-description: Use when writing, fixing, editing, reviewing, or refactoring any C++ code. Enforces Robert Martin's complete Clean Code catalog—naming, functions, comments, DRY, and boundary conditions—plus C++ Core Guidelines on ownership (RAII), const-correctness, error handling, and header hygiene.
+description: Use when writing, fixing, editing, reviewing, or refactoring any C++ code. Enforces Robert Martin's complete Clean Code catalog—naming, functions, comments, DRY, and boundary conditions—plus C++ Core Guidelines on ownership (RAII), const-correctness, error handling, and header hygiene. C++ only—do not use for Python or TypeScript code.
 ---
 
 # Clean C++: Complete Reference

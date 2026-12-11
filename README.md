@@ -21,36 +21,33 @@ These skills encode battle-tested solutions to exactly these problems—directly
 
 | Track | Skill | Description | Rules |
 |-------|-------|-------------|-------|
-| Python | `boy-scout` | **Orchestrator**—always leave code cleaner than you found it | Coordinates all skills |
+| Python | `python-boy-scout` | **Orchestrator**—always leave code cleaner than you found it | Coordinates all skills |
 | Python | `python-clean-code` | **Master skill** with all 66 rules | C1-C5, E1-E2, F1-F4, G1-G36, N1-N7, P1-P3, T1-T9 |
-| Python | `clean-comments` | Minimal, accurate commenting | C1-C5 |
-| Python | `clean-functions` | Small, focused, obvious functions | F1-F4 |
-| Python | `clean-general` | Core principles (DRY, single responsibility) | G5, G16, G23, G25, G30, G36 |
-| Python | `clean-names` | Descriptive, unambiguous naming | N1-N7 |
-| Python | `clean-tests` | Fast, thorough, boundary-aware tests | T1-T9 |
-| TypeScript | `boy-scout` | **Orchestrator**—always leave code cleaner than you found it | Coordinates all skills |
+| Python | `python-clean-comments` | Minimal, accurate commenting | C1-C5 |
+| Python | `python-clean-functions` | Small, focused, obvious functions | F1-F4 |
+| Python | `python-clean-general` | Core principles (DRY, single responsibility) | G5, G16, G23, G25, G30, G36 |
+| Python | `python-clean-names` | Descriptive, unambiguous naming | N1-N7 |
+| Python | `python-clean-tests` | Fast, thorough, boundary-aware tests | T1-T9 |
+| TypeScript | `ts-boy-scout` | **Orchestrator**—always leave code cleaner than you found it | Coordinates all skills |
 | TypeScript | `typescript-clean-code` | **Master skill** with all 66 rules | C1-C5, E1-E2, F1-F4, G1-G36, N1-N7, TS1-TS3, T1-T9 |
-| TypeScript | `clean-comments` | Minimal, accurate commenting | C1-C5 |
-| TypeScript | `clean-functions` | Small, focused, obvious functions | F1-F4 |
-| TypeScript | `clean-general` | Core principles (DRY, single responsibility) | G5, G16, G23, G25, G30, G36 |
-| TypeScript | `clean-names` | Descriptive, unambiguous naming | N1-N7 |
-| TypeScript | `clean-tests` | Fast, thorough, boundary-aware tests | T1-T9 |
-| C++ | `boy-scout` | **Orchestrator**—always leave code cleaner than you found it | Coordinates all skills |
+| TypeScript | `ts-clean-comments` | Minimal, accurate commenting | C1-C5 |
+| TypeScript | `ts-clean-functions` | Small, focused, obvious functions | F1-F4 |
+| TypeScript | `ts-clean-general` | Core principles (DRY, single responsibility) | G5, G16, G23, G25, G30, G36 |
+| TypeScript | `ts-clean-names` | Descriptive, unambiguous naming | N1-N7 |
+| TypeScript | `ts-clean-tests` | Fast, thorough, boundary-aware tests | T1-T9 |
+| C++ | `cpp-boy-scout` | **Orchestrator**—always leave code cleaner than you found it | Coordinates all skills |
 | C++ | `cpp-clean-code` | **Master skill** with all 71 rules + C++ reference guides | C1-C5, E1-E2, F1-F4, G1-G36, N1-N7, CPP1-CPP8, T1-T9 |
-| C++ | `clean-comments` | Minimal, accurate commenting (incl. Doxygen) | C1-C5 |
-| C++ | `clean-functions` | Small, focused, obvious functions; shallow nesting | F1-F4 |
-| C++ | `clean-general` | Core principles (DRY, single responsibility) | G5, G16, G23, G25, G30, G36 |
-| C++ | `clean-names` | Descriptive, unambiguous naming | N1-N7 |
-| C++ | `clean-tests` | Fast, thorough, boundary-aware, repeatable tests | T1-T9 |
+| C++ | `cpp-clean-comments` | Minimal, accurate commenting (incl. Doxygen) | C1-C5 |
+| C++ | `cpp-clean-functions` | Small, focused, obvious functions; shallow nesting | F1-F4 |
+| C++ | `cpp-clean-general` | Core principles (DRY, single responsibility) | G5, G16, G23, G25, G30, G36 |
+| C++ | `cpp-clean-names` | Descriptive, unambiguous naming | N1-N7 |
+| C++ | `cpp-clean-tests` | Fast, thorough, boundary-aware, repeatable tests | T1-T9 |
 
 Use the master skill for comprehensive coverage, or individual skills for targeted enforcement.
 
 ### Choose Your Language
 
-Pick one track and copy only that track's skills:
-
-> [!WARNING]
-> Install only one language track per skills directory. The Python, TypeScript, and C++ tracks reuse the same skill names (`boy-scout`, `clean-functions`, etc.). Installing both together can make the agent load conflicting instructions and behave inconsistently.
+Every skill name carries its language prefix (`cpp-`, `python-`, `ts-` for the sub-skills; `cpp-clean-code`, `python-clean-code`, `typescript-clean-code` for the master skills), so all three tracks can be installed side by side without name collisions. Each skill's description is scoped to its own language. To install only one track, copy just that track's skills:
 
 ```bash
 # Python track
@@ -65,17 +62,17 @@ cp -r skills/cpp/* <YOUR_SKILLS_DIR>/
 
 ### The Boy Scout Rule
 
-The `boy-scout` skill embodies Clean Code's core philosophy:
+The boy-scout skill (`python-boy-scout`, `ts-boy-scout`, or `cpp-boy-scout`) embodies Clean Code's core philosophy:
 
 > "Always check a module in cleaner than when you checked it out."
 
-You don't have to make code perfect—just **a little bit better** with every touch. The `boy-scout` skill orchestrates the others, ensuring every code interaction leaves a trail of small improvements.
+You don't have to make code perfect—just **a little bit better** with every touch. The boy-scout skill orchestrates the others, ensuring every code interaction leaves a trail of small improvements.
 
 ---
 
 ## Installation
 
-Install only one language track per destination directory (`.agent/skills`, `.claude/skills`, `~/.claude/skills`, etc.).
+Skill names are unique across tracks, so you can install one, two, or all three tracks into the same destination directory (`.agent/skills`, `.claude/skills`, `~/.claude/skills`, etc.).
 
 ### Google Antigravity
 
@@ -108,7 +105,7 @@ cp -r skills/typescript/* ~/.gemini/antigravity/skills/
 cp -r skills/cpp/* ~/.gemini/antigravity/skills/
 ```
 
-**Quick install** (global, one command) — pick one track:
+**Quick install** (global, one command) — pick a track:
 
 ```bash
 # Python track
@@ -165,7 +162,7 @@ cp -r skills/typescript/* ~/.claude/skills/
 cp -r skills/cpp/* ~/.claude/skills/
 ```
 
-**Quick install** (global, one command) — pick one track:
+**Quick install** (global, one command) — pick a track:
 
 ```bash
 # Python track
@@ -195,8 +192,8 @@ rm -rf /tmp/clean-code-skills
 
 In a running Claude Code session, confirm the skills loaded:
 
-- Ask `What skills are available?` — you should see `boy-scout`, `clean-comments`, `clean-functions`, `clean-general`, `clean-names`, `clean-tests`, and the track's master skill (`python-clean-code`, `typescript-clean-code`, or `cpp-clean-code`) in the list.
-- Or direct-invoke one: `/boy-scout` should load the Boy Scout skill explicitly.
+- Ask `What skills are available?` — you should see the track's six prefixed sub-skills (e.g. `python-boy-scout`, `python-clean-comments`, `python-clean-functions`, `python-clean-general`, `python-clean-names`, `python-clean-tests`; `ts-…` for TypeScript, `cpp-…` for C++) and its master skill (`python-clean-code`, `typescript-clean-code`, or `cpp-clean-code`) in the list.
+- Or direct-invoke one: `/python-boy-scout` (or `/ts-boy-scout`, `/cpp-boy-scout`) should load the Boy Scout skill explicitly.
 
 Skills hot-reload inside an existing `~/.claude/skills/` directory — no restart needed. If you created the directory for the first time during this session, restart Claude Code once so it starts watching it.
 
@@ -218,7 +215,8 @@ Then `git pull` in `~/src/clean-code-skills` refreshes every skill.
 **Uninstall**
 
 ```bash
-rm -rf ~/.claude/skills/{boy-scout,clean-comments,clean-functions,clean-general,clean-names,clean-tests,python-clean-code,typescript-clean-code,cpp-clean-code}
+rm -rf ~/.claude/skills/{python,ts,cpp}-{boy-scout,clean-comments,clean-functions,clean-general,clean-names,clean-tests} \
+       ~/.claude/skills/{python,typescript,cpp}-clean-code
 ```
 
 ### Other Agent Skills-Compatible Tools
@@ -474,10 +472,10 @@ Don't need all the rules? Copy only the skills you want:
 
 ```bash
 # Just function rules
-cp -r skills/python/clean-functions ~/.gemini/antigravity/skills/
+cp -r skills/python/python-clean-functions ~/.gemini/antigravity/skills/
 
 # Just comment rules  
-cp -r skills/typescript/clean-comments ~/.claude/skills/
+cp -r skills/typescript/ts-clean-comments ~/.claude/skills/
 ```
 
 ### Extending Skills
@@ -489,12 +487,12 @@ skills/
 ├── python/
 │   ├── python-clean-code/
 │   │   └── SKILL.md
-│   └── clean-comments/
+│   └── python-clean-comments/
 │       └── SKILL.md
 ├── typescript/
 │   ├── typescript-clean-code/
 │   │   └── SKILL.md
-│   └── clean-comments/
+│   └── ts-clean-comments/
 │       └── SKILL.md
 └── my-team-standards/      # Your custom skill
     └── SKILL.md
